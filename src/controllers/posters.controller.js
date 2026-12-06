@@ -53,7 +53,6 @@ const getPostersController = async (req, res) => {
       .json({ success: false, msg: "Internal Server Error" });
   }
 };
-
 const removePosterController = async (req, res) => {
   try {
     const PosterID = req.params.id;
