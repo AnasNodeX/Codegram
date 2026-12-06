@@ -56,11 +56,34 @@ const getPostersController = async (req, res) => {
 
 const removePosterController = async (req, res) => {
   try {
+    const PosterID = req.params.id;
+    const user = req.user;
+
+    const userID = user.id;
+
+    await removePosterService(PosterID, userID);
+
+    res.status(200).json({ success: true });
   } catch (error) {
-    logger.error();
+    logger.error({ error: error }, "Error in Remove Poster Error");
+    return res.status(500).json({
+      msg: "Internal Server Error",
+      success: false,
+    });
   }
 };
-const updatePosterController = async (req, res, next) => {};
+const updatePosterController = async (req, res) => {
+  const posterID = req.params.id;
+  const usrid = req.user.id;
+
+  const { title, description } = req.body;
+
+  const result = await updatePosterService(usrid, posterID, {
+    title,
+    description,
+  });
+  return res.status(200).json({ success: true });
+};
 
 module.exports = {
   addPosterController,

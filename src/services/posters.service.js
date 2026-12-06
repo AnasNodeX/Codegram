@@ -19,8 +19,23 @@ const getPostersService = async (userID) => {
 
   return posters;
 };
-const removePosterService = async (next) => {};
-const updatePosterService = async (next) => {};
+const removePosterService = async (id, userid) => {
+  const result = await prisma.post.delete({
+    where: { userId: userid, id: id },
+  });
+
+  return result;
+};
+const updatePosterService = async (userid, posterid, data) => {
+  const { title, description } = data;
+
+  const result = await prisma.post.update({
+    where: { id: posterid, userId: userid },
+    data: { title: title, description: description },
+  });
+
+  return result;
+};
 
 module.exports = {
   addPosterService,

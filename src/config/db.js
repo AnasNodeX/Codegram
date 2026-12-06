@@ -1,24 +1,14 @@
-const { PrismaMariaDb } = require("@prisma/adapter-mariadb");
 const { PrismaClient } = require("@prisma/client");
 const logger = require("./logger");
 
-const adapter = new PrismaMariaDb({
-  host: process.env.DB_HOST,
-  port: Number(process.env.DB_PORT),
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  database: process.env.DB_NAME,
-  connectionLimit: 5,
-});
-
-const prisma = new PrismaClient({ adapter });
+const prisma = new PrismaClient();
 
 const connectDB = async () => {
   try {
     await prisma.$connect();
-    logger.info("DB Connected Successfuly");
+    logger.info("SQLite Connected Successfully");
   } catch (error) {
-    logger.error({ err: error }, "Error While Connection To The DB");
+    logger.error({ err: error }, "Error While Connecting To SQLite");
     process.exit(1);
   }
 };
@@ -26,4 +16,5 @@ const connectDB = async () => {
 const disconnect = async () => {
   await prisma.$disconnect();
 };
+
 module.exports = { prisma, disconnect, connectDB };
