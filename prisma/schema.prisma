@@ -4,7 +4,11 @@ generator client {
 
 datasource db {
   provider = "sqlite"
+<<<<<<< HEAD
   url      = "file:./dev.db"
+=======
+  url      = env("DATABASE_URL")
+>>>>>>> cdbab33 (idk)
 }
 
 model User {
@@ -14,6 +18,10 @@ model User {
   password  String
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
+
+  Avatar String?
+  Bio String?
+  DisplayName String?
 
   posts     Post[]
 }
@@ -30,3 +38,4 @@ model Post {
 
   @@index([userId])
 }
+
