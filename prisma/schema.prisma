@@ -4,11 +4,7 @@ generator client {
 
 datasource db {
   provider = "sqlite"
-<<<<<<< HEAD
   url      = "file:./dev.db"
-=======
-  url      = env("DATABASE_URL")
->>>>>>> cdbab33 (idk)
 }
 
 model User {

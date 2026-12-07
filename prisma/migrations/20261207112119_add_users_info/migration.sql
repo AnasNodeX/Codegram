@@ -1,0 +1,4 @@
+-- AlterTable
+ALTER TABLE "User" ADD COLUMN "Avatar" TEXT;
+ALTER TABLE "User" ADD COLUMN "Bio" TEXT;
+ALTER TABLE "User" ADD COLUMN "DisplayName" TEXT;
