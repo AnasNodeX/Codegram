@@ -5,6 +5,9 @@ const {
   getUserInfo,
   GetOwnerProfile,
   PatchAProfile,
+  getManyUsers,
+  changePass,
+  DeleteUser,
 } = require("../controllers/users.controller");
 
 const user = express.Router();
@@ -12,8 +15,10 @@ const user = express.Router();
 user.use(limiter);
 user.use(authToken);
 
-user.get("/:username", getUserInfo);
+user.get("/getuser/:username", getUserInfo);
 user.get("/me", GetOwnerProfile);
-user.patch("/me", PatchAProfile);
-
+user.put("/me", PatchAProfile);
+user.get("/all", getManyUsers);
+user.patch("/password", changePass);
+user.delete("/", DeleteUser);
 module.exports = user;
